@@ -3,9 +3,11 @@
    Fast, persistent, offline-ready client logic
    ============================================ */
 document.addEventListener('DOMContentLoaded', () => {
+  const APP_VERSION = '2.0.0';
   const $ = id => document.getElementById(id);
   const $$ = sel => document.querySelectorAll(sel);
   const html = document.documentElement;
+  const isMobile = () => window.matchMedia('(max-width: 600px)').matches;
 
   const THEME_COLORS = {
     default: '#6366f1',
@@ -359,11 +361,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Live input recalculation & Enter key
+  // Live input recalculation & Enter key (dismiss virtual keyboard on mobile)
   [heldInput, attInput].forEach(el => {
     el.addEventListener('input', () => computeAttendance(false));
     el.addEventListener('keydown', e => {
-      if (e.key === 'Enter') computeAttendance(true);
+      if (e.key === 'Enter') {
+        el.blur();
+        if (computeAttendance(true) && isMobile()) {
+          attResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
     });
   });
 
@@ -380,7 +387,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  $('calc-btn').addEventListener('click', () => computeAttendance(true));
+  $('calc-btn').addEventListener('click', () => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+      document.activeElement.blur();
+    }
+    if (computeAttendance(true) && isMobile()) {
+      attResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
 
   $('sim-attend-btn').addEventListener('click', () => {
     const H = Number(heldInput.value || 0);
@@ -647,7 +661,14 @@ document.addEventListener('DOMContentLoaded', () => {
     toast('CGPA calculator cleared');
   });
 
-  $('calc-cgpa-btn').addEventListener('click', () => computeCgpa(true));
+  $('calc-cgpa-btn').addEventListener('click', () => {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+      document.activeElement.blur();
+    }
+    if (computeCgpa(true) && isMobile()) {
+      cgpaResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
 
   $('copy-cgpa-btn').addEventListener('click', () => {
     if (cgpaResults.classList.contains('hidden')) return;
@@ -667,4 +688,6 @@ document.addEventListener('DOMContentLoaded', () => {
       navigator.serviceWorker.register('service-worker.js').catch(() => {});
     });
   }
+
+  html.dataset.appVersion = APP_VERSION;
 });

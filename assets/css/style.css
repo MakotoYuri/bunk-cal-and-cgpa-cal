@@ -1,11 +1,11 @@
 /* ============================================
-   BUNK CALCULATOR — Modern Design System
+   BUNK CALCULATOR v2.0 — Mobile-First Design System
    Optimized, accessible, GPU-friendly CSS
    ============================================ */
 
 /* --- 1. DESIGN TOKENS --- */
 :root {
-  --fs-h1: clamp(1.25rem, 3vw, 1.65rem);
+  --fs-h1: clamp(1.15rem, 3vw, 1.55rem);
   --fs-h2: clamp(1.15rem, 2.5vw, 1.4rem);
   --fs-body: 0.98rem;
   --fs-small: 0.82rem;
@@ -16,7 +16,7 @@
 
   /* Light theme */
   --bg: #f4f6fb;
-  --surface: rgba(255, 255, 255, 0.84);
+  --surface: rgba(255, 255, 255, 0.86);
   --surface-solid: #ffffff;
   --surface-subtle: #f1f4fa;
   --text: #111827;
@@ -47,7 +47,7 @@
 
 [data-theme="dark"] {
   --bg: #0b0d17;
-  --surface: rgba(22, 26, 43, 0.82);
+  --surface: rgba(22, 26, 43, 0.88);
   --surface-solid: #161a2b;
   --surface-subtle: #1e243b;
   --text: #f3f4f6;
@@ -123,10 +123,17 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   transition: background-color 0.25s ease, color 0.2s ease;
 }
 
-/* Lightweight static ambient mesh (no costly full-screen filter animations) */
+button, a, select, input {
+  touch-action: manipulation;
+}
+
+/* Lightweight static ambient mesh */
 body::before {
   content: '';
   position: fixed;
@@ -138,7 +145,7 @@ body::before {
     radial-gradient(ellipse 45% 40% at 85% 85%, rgba(14, 165, 233, 0.08), transparent 70%);
 }
 
-/* Remove number input spin buttons for cleaner UI */
+/* Remove number input spin buttons */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -153,10 +160,10 @@ input[type="number"] {
 /* --- 3. HEADER & NAV --- */
 .app-header {
   background: var(--surface);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
   border-bottom: 1px solid var(--border);
-  padding: 0.9rem 1rem 0.75rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -167,14 +174,14 @@ input[type="number"] {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  max-width: 600px;
-  margin: 0 auto 0.75rem;
+  max-width: 540px;
+  margin: 0 auto;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   min-width: 0;
 }
 
@@ -190,9 +197,7 @@ input[type="number"] {
   box-shadow: 0 4px 12px var(--glow);
 }
 
-.titles {
-  min-width: 0;
-}
+.titles { min-width: 0; }
 
 .titles h1 {
   font-size: var(--fs-h1);
@@ -206,7 +211,7 @@ input[type="number"] {
 }
 
 .titles p {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--text-dim);
   line-height: 1.2;
 }
@@ -219,13 +224,14 @@ input[type="number"] {
 }
 
 .controls select {
-  padding: 0.38rem 0.6rem;
+  padding: 0.42rem 0.6rem;
+  min-height: 38px;
   border-radius: var(--radius-xs);
   background: var(--surface-solid);
   color: var(--text);
   border: 1px solid var(--border-strong);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   outline: none;
@@ -241,7 +247,8 @@ input[type="number"] {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.38rem 0.7rem;
+  min-height: 38px;
+  padding: 0.38rem 0.72rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--accent);
   background: var(--accent-surface);
@@ -262,8 +269,8 @@ input[type="number"] {
   background: var(--surface-solid);
   border: 1px solid var(--border);
   color: var(--text);
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -280,17 +287,19 @@ input[type="number"] {
 .icon-btn:active { transform: scale(0.94); }
 .icon-btn svg { width: 18px; height: 18px; }
 
-/* Segmented Pill Nav */
+/* Desktop Segmented Pill Nav (switches to bottom tab bar on mobile) */
 .app-nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.25rem;
-  max-width: 600px;
-  margin: 0 auto;
+  width: calc(100% - 2rem);
+  max-width: 540px;
+  margin: 0.9rem auto 0;
   padding: 0.25rem;
-  background: var(--surface-subtle);
+  background: var(--surface-solid);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 .nav-link {
@@ -302,19 +311,16 @@ input[type="number"] {
   color: var(--text-dim);
   font-weight: 600;
   font-size: var(--fs-small);
-  padding: 0.5rem 0.6rem;
-  border-radius: 9px;
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
   transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
-.nav-link:hover {
-  color: var(--text);
-}
+.nav-link:hover { color: var(--text); }
 
 .nav-link.active {
   color: var(--accent);
-  background: var(--surface-solid);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  background: var(--accent-surface);
 }
 
 /* --- 4. MAIN CONTENT --- */
@@ -323,7 +329,7 @@ input[type="number"] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.25rem 1rem 2.5rem;
+  padding: 1rem 1rem 2rem;
   width: 100%;
 }
 
@@ -332,13 +338,13 @@ input[type="number"] {
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
-  animation: fadeUp 0.25s ease-out;
+  animation: fadeUp 0.22s ease-out;
 }
 
 .page.active { display: block; }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -376,7 +382,7 @@ input[type="number"] {
   font-weight: 700;
   color: var(--accent);
   background: var(--accent-surface);
-  padding: 0.15rem 0.55rem;
+  padding: 0.18rem 0.6rem;
   border-radius: var(--radius-full);
   font-variant-numeric: tabular-nums;
 }
@@ -388,7 +394,8 @@ input[type="number"] {
 }
 
 .chip {
-  padding: 0.42rem 0.82rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 38px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-strong);
   background: var(--surface-subtle);
@@ -405,6 +412,8 @@ input[type="number"] {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+.chip:active { transform: scale(0.96); }
 
 .chip.active {
   background: var(--accent);
@@ -433,12 +442,13 @@ input[type="number"] {
 
 .custom-target-wrap input {
   width: 96px;
-  padding: 0.45rem 0.65rem;
+  padding: 0.48rem 0.65rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--surface-solid);
   color: var(--text);
   font: inherit;
+  font-size: 1rem;
   font-weight: 700;
   text-align: center;
   outline: none;
@@ -486,12 +496,13 @@ input[type="number"] {
 }
 
 .stepper-btn {
-  width: 38px;
+  width: 44px;
+  min-height: 46px;
   border: none;
   background: transparent;
   color: var(--text-dim);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   cursor: pointer;
   display: grid;
@@ -510,6 +521,7 @@ input[type="number"] {
 .stepper-field input {
   width: 100%;
   min-width: 0;
+  min-height: 46px;
   border: none;
   background: transparent;
   color: var(--text);
@@ -517,18 +529,19 @@ input[type="number"] {
   font-size: 1.05rem;
   font-weight: 700;
   text-align: center;
-  padding: 0.72rem 0.25rem;
+  padding: 0.6rem 0.25rem;
   outline: none;
 }
 
 .input-plain {
   padding: 0.72rem 0.9rem;
+  min-height: 46px;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--border-strong);
   background: var(--surface-subtle);
   color: var(--text);
   font: inherit;
-  font-size: var(--fs-body);
+  font-size: 1rem;
   font-weight: 600;
   outline: none;
   width: 100%;
@@ -563,6 +576,7 @@ input[type="number"] {
 .btn-primary {
   flex: 1;
   width: 100%;
+  min-height: 48px;
   padding: 0.85rem 1.1rem;
   border-radius: var(--radius-sm);
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
@@ -584,6 +598,7 @@ input[type="number"] {
 .btn-primary:active { transform: scale(0.985); }
 
 .btn-ghost {
+  min-height: 48px;
   padding: 0.85rem 1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -607,7 +622,7 @@ input[type="number"] {
   margin-top: 1.35rem;
   padding-top: 1.35rem;
   border-top: 1px solid var(--border);
-  animation: fadeUp 0.25s ease-out;
+  animation: fadeUp 0.22s ease-out;
 }
 
 .stat-header {
@@ -618,10 +633,7 @@ input[type="number"] {
   margin-bottom: 1rem;
 }
 
-.current-stat {
-  display: flex;
-  flex-direction: column;
-}
+.current-stat { display: flex; flex-direction: column; }
 
 .stat-label {
   font-size: 0.72rem;
@@ -678,7 +690,7 @@ input[type="number"] {
 /* Progress bar */
 .progress-wrap {
   margin-bottom: 1.1rem;
-  padding-top: 0.35rem;
+  padding-top: 0.5rem;
 }
 
 .progress-track {
@@ -695,7 +707,7 @@ input[type="number"] {
   width: 0%;
   border-radius: var(--radius-full);
   background: var(--accent);
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s;
 }
 
 .progress-fill.safe { background: var(--success); }
@@ -784,7 +796,8 @@ input[type="number"] {
 }
 
 .copy-btn {
-  padding: 0.28rem 0.65rem;
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-strong);
   background: var(--surface-solid);
@@ -815,7 +828,8 @@ input[type="number"] {
 }
 
 .sim-btn {
-  padding: 0.58rem 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
   border-radius: var(--radius-xs);
   font: inherit;
   font-size: var(--fs-small);
@@ -856,7 +870,7 @@ input[type="number"] {
 
 .segmented {
   display: inline-flex;
-  padding: 0.2rem;
+  padding: 0.22rem;
   border-radius: 10px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -864,13 +878,14 @@ input[type="number"] {
 }
 
 .seg-btn {
-  padding: 0.35rem 0.68rem;
+  min-height: 34px;
+  padding: 0.35rem 0.72rem;
   border: none;
   border-radius: 7px;
   background: transparent;
   color: var(--text-dim);
   font: inherit;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
@@ -895,17 +910,12 @@ input[type="number"] {
   align-items: center;
 }
 
-.sem-row .sgpa-input {
-  flex: 1.4;
-}
-
-.sem-row .credits-input {
-  flex: 1;
-}
+.sem-row .sgpa-input { flex: 1.4; }
+.sem-row .credits-input { flex: 1; }
 
 .remove-sem-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
@@ -920,7 +930,7 @@ input[type="number"] {
 }
 
 .sem-spacer {
-  width: 38px;
+  width: 44px;
   flex-shrink: 0;
 }
 
@@ -932,6 +942,7 @@ input[type="number"] {
 
 .add-sem-btn {
   flex: 1;
+  min-height: 44px;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -941,6 +952,7 @@ input[type="number"] {
 }
 
 .sem-toolbar .btn-ghost {
+  min-height: 44px;
   padding: 0.65rem 1rem;
 }
 
@@ -956,8 +968,8 @@ input[type="number"] {
 }
 
 .segmented-sm .seg-btn {
-  font-size: 0.72rem;
-  padding: 0.3rem 0.55rem;
+  font-size: 0.74rem;
+  padding: 0.32rem 0.6rem;
 }
 
 /* --- 10. ABOUT / HERO --- */
@@ -1121,8 +1133,12 @@ input[type="number"] {
   overflow: hidden;
 }
 
+.ad-container ins[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
 .ad-top {
-  max-width: 600px;
+  max-width: 540px;
   padding-top: 0.6rem;
 }
 
@@ -1162,13 +1178,14 @@ input[type="number"] {
   color: var(--surface-solid);
   padding: 0.65rem 1.25rem;
   border-radius: var(--radius-full);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   font-weight: 600;
   font-size: var(--fs-small);
   z-index: 1000;
   opacity: 0;
   transition: transform 0.25s ease, opacity 0.25s ease;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .toast.show {
@@ -1176,21 +1193,94 @@ input[type="number"] {
   opacity: 1;
 }
 
-/* --- 15. RESPONSIVE --- */
-@media (max-width: 520px) {
-  .app-header { padding: 0.75rem 0.75rem 0.65rem; }
-  .card { padding: 1.15rem; border-radius: 16px; }
-  .input-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-  .brand-mark { width: 34px; height: 34px; }
+/* --- 15. MOBILE-FIRST BREAKPOINTS --- */
+@media (max-width: 600px) {
+  .app-header {
+    padding: calc(0.65rem + env(safe-area-inset-top)) 0.85rem 0.65rem;
+  }
+
+  .brand-mark { width: 34px; height: 34px; border-radius: 9px; }
   .titles p { display: none; }
-  .nav-link { font-size: 0.76rem; padding: 0.45rem 0.35rem; gap: 0.3rem; }
-  .nav-link svg { width: 14px; height: 14px; }
-  .chip { padding: 0.36rem 0.7rem; font-size: 0.78rem; }
+
+  /* Prevent iOS Safari tap-zoom on selects/inputs */
+  .controls select {
+    font-size: 1rem;
+    padding: 0.32rem 0.5rem;
+  }
+
+  /* Native mobile bottom tab bar */
+  .app-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    z-index: 200;
+  }
+
+  .nav-link {
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.25rem;
+    border-radius: 10px;
+  }
+
+  .app-main { padding: 0.85rem 0.75rem 1.25rem; }
+  .card { padding: 1.15rem; border-radius: 16px; }
+
+  /* Clean 4x2 grid for all 8 target chips */
+  .target-chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+
+  .chip {
+    padding: 0.5rem 0.25rem;
+    min-height: 42px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .formula-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formula-row .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .app-footer {
+    padding: 1rem 1rem calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  .toast {
+    bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
 }
 
 @media (max-width: 360px) {
   .feature-grid { grid-template-columns: 1fr; }
   .sim-actions { grid-template-columns: 1fr; }
+  .pill-btn span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,11 +1,11 @@
-const CACHE_NAME = 'toolkit-v4';
+const CACHE_NAME = 'toolkit-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './favicon.ico',
-  './assets/css/style.css',
-  './assets/js/app.js',
+  './assets/css/style.css?v=2.0',
+  './assets/js/app.js?v=2.0',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];

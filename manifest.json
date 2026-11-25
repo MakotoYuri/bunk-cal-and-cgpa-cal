@@ -1,15 +1,33 @@
 {
+  "id": "/",
   "name": "Bunk Calculator — Attendance & SGPA/CGPA",
   "short_name": "Bunk Calculator",
   "description": "Free bunk calculator for college students. Calculate attendance %, bunkable classes, SGPA and CGPA instantly.",
   "start_url": "/index.html",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f4f6fb",
   "theme_color": "#6366f1",
   "orientation": "portrait-primary",
   "categories": ["education", "utilities"],
   "lang": "en",
+  "shortcuts": [
+    {
+      "name": "Attendance Calculator",
+      "short_name": "Attendance",
+      "description": "Check attendance % and bunkable classes",
+      "url": "/index.html#home",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "SGPA / CGPA Calculator",
+      "short_name": "CGPA",
+      "description": "Calculate SGPA, CGPA and percentage",
+      "url": "/index.html#cgpa",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
