@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /assets/icons/
 
 Sitemap: https://bunkcalculator.online/sitemap.xml
