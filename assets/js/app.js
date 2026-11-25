@@ -361,6 +361,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  customInput.addEventListener('blur', () => {
+    const v = Number(customInput.value);
+    if (!Number.isInteger(v) || v < 1 || v > 100) {
+      customInput.value = attTarget;
+    }
+  });
+
   // Live input recalculation & Enter key (dismiss virtual keyboard on mobile)
   [heldInput, attInput].forEach(el => {
     el.addEventListener('input', () => computeAttendance(false));
@@ -516,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         computeCgpa(false);
       });
       sgpaInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') computeCgpa(true);
+        if (e.key === 'Enter') submitCgpa(sgpaInput);
       });
       row.appendChild(sgpaInput);
 
@@ -538,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
           computeCgpa(false);
         });
         credInput.addEventListener('keydown', e => {
-          if (e.key === 'Enter') computeCgpa(true);
+          if (e.key === 'Enter') submitCgpa(credInput);
         });
         row.appendChild(credInput);
       }
@@ -661,13 +668,15 @@ document.addEventListener('DOMContentLoaded', () => {
     toast('CGPA calculator cleared');
   });
 
-  $('calc-cgpa-btn').addEventListener('click', () => {
-    if (document.activeElement && document.activeElement.tagName === 'INPUT') {
-      document.activeElement.blur();
-    }
+  function submitCgpa(activeEl) {
+    if (activeEl && typeof activeEl.blur === 'function') activeEl.blur();
     if (computeCgpa(true) && isMobile()) {
       cgpaResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+  }
+
+  $('calc-cgpa-btn').addEventListener('click', () => {
+    submitCgpa(document.activeElement && document.activeElement.tagName === 'INPUT' ? document.activeElement : null);
   });
 
   $('copy-cgpa-btn').addEventListener('click', () => {
@@ -684,9 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
   //  6. SERVICE WORKER
   // ========================
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('service-worker.js').catch(() => {});
-    });
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
   }
 
   html.dataset.appVersion = APP_VERSION;
